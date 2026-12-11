@@ -1,5 +1,7 @@
 # Gaia DR4 dark-companion claims on Skydex: a scorecard (2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107657.svg)](https://doi.org/10.5281/zenodo.25107657)
+
 
 A scorecard for every white dwarf, neutron star and black hole companion claim that people posted on
 [Skydex](https://skydex.org) in the first week after Gaia DR4 (snapshot of 2026-12-11). Each claim went through one
