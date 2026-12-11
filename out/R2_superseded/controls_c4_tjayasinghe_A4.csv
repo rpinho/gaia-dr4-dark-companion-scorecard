@@ -1,0 +1,15 @@
+source_id,finding,expected,got,type_check,reason,agree,tj_reason,tj_cat,our_cat,reason_agree
+5270815309109405696,gaia-dr4-mass-gap-bh-pair,notS,DOES NOT PASS,,orbit not robust: not unique (best 90.7 d); bootstrap stable 0.58,True,orbit not robust,orbit,orbit,True
+65932871892708480,gaia-dr4-mass-gap-bh-pair,notS,DOES NOT PASS,,orbit not robust: bootstrap stable 0.72,True,orbit not robust,orbit,orbit,True
+3401898906303342848,gaia-dr4-3401898906303342848,notS,UNDECIDED,,SB1 orbit only: darkness cannot be shown from the orbit,True,luminous Be companion,light,undecided,False
+4156593143486667904,gaia-dr4-4156593143486667904,notS,UNDECIDED,,SB1 orbit only: darkness cannot be shown from the orbit,True,luminous companion,light,undecided,False
+5373830443304690176,gaia-dr4-mass-ratio-reversal-3,notS,UNDECIDED,,SB1 orbit only: darkness cannot be shown from the orbit,True,luminous,light,undecided,False
+356597326269550208,gaia-dr4-mass-ratio-reversal-3,notS,UNDECIDED,,SB1 orbit only: darkness cannot be shown from the orbit,True,undecided,undecided,undecided,True
+5711064197286404992,gaia-dr4-mass-ratio-reversal-3,notS,UNDECIDED,,SB1 orbit only: darkness cannot be shown from the orbit,True,undecided,undecided,undecided,True
+192035070208792832,hd-67065-hd-39660-dark-companions,notS,UNDECIDED,,flagged: period 352 d within 10% of 1 yr (orbit-parallax degeneracy),True,HD 39660: near-1-yr period makes the light test unreliable,undecided,undecided,True
+908925688127793792,hd-67065-hd-39660-dark-companions,notS,UNDECIDED,,not triaged by GAMS and no RV light limit excluding a star or pair (RV light limit β<0.040 vs star 0.159 / pair 0.018),True,HD 67065: twin-level light (K-dwarf pair),light,undecided,False
+4041396206419566464,gaia-bh-4041396,notS,DOES NOT PASS,,orbit not robust: not unique (best 2262.3 d); bootstrap stable 0.53,True,orbit not unique,orbit,orbit,True
+3040827881977465344,2mass-j07445082-0939272,notS,SURVIVES,n/a (darkness only),dark companion supported,False,darkness undecided,undecided,survives,False
+5964984862850305920,gaia-dr4-hr-6266,notS,DOES NOT PASS,,orbit not robust: bootstrap stable 0.87,True,orbit confirmed; B dwarf companion not excluded,undecided,orbit,False
+180549365585406848,hd-241325,notS,UNDECIDED,,not triaged by GAMS and no RV light limit excluding a star or pair (RV light limit β<0.047 vs star 0.103 / pair 0.024),True,F-star pair not excluded,undecided,undecided,True
+6706374111666408960,hd165353-nearest-neutron-star-candidate,S_not_secure,SURVIVES,consistent,dark companion supported,True,"dark reproduced, M2 at the WD limit",survives,survives,True

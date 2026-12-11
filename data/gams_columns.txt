@@ -1,0 +1,158 @@
+source_id |  | Gaia DR4 source identifier.
+ra | deg | Right ascension, copied from Gaia DR4 gaia_source.
+dec | deg | Declination, copied from Gaia DR4 gaia_source.
+l | deg | Galactic longitude, copied from Gaia DR4 gaia_source.
+b | deg | Galactic latitude, copied from Gaia DR4 gaia_source.
+phot_g_mean_mag | mag | Mean G magnitude, copied from Gaia DR4 gaia_source.
+bp_rp | mag | BP - RP color, copied from Gaia DR4 gaia_source.
+ruwe |  | RUWE (renormalized unit weight error), copied from Gaia DR4 gaia_source; null for most sources of the astrometric orbits.
+ipd_frac_multi_peak | % | Image parameter of gaia_source (multiple peaks in the image, in per cent), used by the fifth cut of the NSS 4.1 run (Gaia Collaboration 2024, App. A), which is not a column.
+ipd_gof_harmonic_amplitude |  | Image parameter of gaia_source (harmonic distortion of the image), used by the fifth cut of the NSS 4.1 run; null for most sources of the astrometric orbits.
+mh_gspphot | dex | Metallicity [M/H] from GSP-Phot (BP/RP spectra, Gaia DR4 table ap_xp); assumes a single star.
+mh_gspphot_lower | dex | 16th percentile of mh_gspphot.
+mh_gspphot_upper | dex | 84th percentile of mh_gspphot.
+azero_gspphot | mag | Extinction parameter A0 from GSP-Phot (ap_xp); assumes a single star.
+azero_gspphot_lower | mag | 16th percentile of azero_gspphot.
+azero_gspphot_upper | mag | 84th percentile of azero_gspphot.
+ag_gspphot | mag | Extinction in the G band from GSP-Phot (ap_xp); assumes a single star.
+ag_gspphot_lower | mag | 16th percentile of ag_gspphot.
+ag_gspphot_upper | mag | 84th percentile of ag_gspphot.
+ebpminrp_gspphot | mag | Reddening E(BP - RP) from GSP-Phot (ap_xp); assumes a single star.
+ebpminrp_gspphot_lower | mag | 16th percentile of ebpminrp_gspphot.
+ebpminrp_gspphot_upper | mag | 84th percentile of ebpminrp_gspphot.
+mh_gspspec | dex | Metallicity [M/H] from GSP-Spec (RVS spectra, Gaia DR4 table ap_rvs); assumes a single star.
+mh_gspspec_lower | dex | 16th percentile of mh_gspspec.
+mh_gspspec_upper | dex | 84th percentile of mh_gspspec.
+mh_gspspec_calib | dex | Calibrated value of mh_gspspec (ap_rvs).
+mh_gspspec_lower_calib | dex | Lower value (16th percentile) of mh_gspspec_calib (ap_rvs).
+mh_gspspec_upper_calib | dex | Upper value (84th percentile) of mh_gspspec_calib (ap_rvs).
+flags_gspspec |  | Quality flags of GSP-Spec (ap_rvs), a text of digits; empty where the source has no row in ap_rvs.
+nss_solution_type |  | Solution type of the DR4 astrometric orbit: Orbital, OrbitalPoorlyConstrained, AstroSpectroSB1 or OrbitalAlternative.
+bit_index |  | Bit index of the orbital solution (which parameters were fitted), copied from Gaia DR4 nss_two_body_orbit.
+period | d | Orbital period, copied from the orbital solution.
+eccentricity |  | Eccentricity, copied from the orbital solution.
+eccentricity_error |  | Uncertainty of the eccentricity, copied from the orbital solution.
+parallax_nss | mas | Parallax of the orbital (NSS) solution, as published, not corrected for the parallax bias.
+tentative_parallax_bias | mas | tentative_parallax_bias of gaiadr4.gaia_source: the tentative parallax bias, derived for the single-star parallax. Null where the archive has none.
+parallax_corrected | mas | parallax_nss - tentative_parallax_bias; equal to parallax_nss where the bias is null.
+parallax_error | mas | Uncertainty of parallax_nss, as published. No uncertainty of the parallax bias is added; it is also used as the uncertainty of parallax_corrected in sigma_Gamma and in the color excess.
+significance |  | Significance of the orbit, the semimajor axis over its uncertainty, copied from the orbital solution.
+goodness_of_fit |  | Goodness of fit of the orbital solution (DR4 column gof).
+flags |  | Flags of the orbital solution (DR4 column flags); bits 0, 1, 2 are the fit warnings LARGE_GOF, LARGE_ECCENTRICITY, LARGE_ANGLE.
+gamma | solMass**(1/3) | Gamma = (alpha/parallax_corrected)(P/yr)^(-2/3), the cube root of the astrometric mass function (the paper, Eq. 1); alpha from semi_major_axis where the row has it, else from the Thiele-Innes elements.
+sigma_gamma | solMass**(1/3) | First-order uncertainty of Gamma, from the uncertainties and covariances of the orbital elements, the parallax (parallax_corrected, with parallax_error) and the period.
+q_dr3_significance |  | Passes the DR3 significance cut of Halbwachs et al. (2023): significance > 158/sqrt(P/d) and > 5.
+q_dr3_parallax |  | Passes the DR3 parallax cut of Halbwachs et al. (2023): parallax_nss/parallax_error > 20000/(P/d), on the parallax as published.
+q_dr3_eccentricity |  | Passes the DR3 eccentricity cut of Halbwachs et al. (2023): eccentricity_error < 0.079 ln(P/d) - 0.244.
+q_dr3_all |  | Passes the three DR3 cuts of Halbwachs et al. (2023).
+q_flags_no_fit_warning |  | None of bits 0, 1, 2 of flags (the fit warnings) is set.
+q_nss41_gof |  | Goodness of fit below 15, a cut of the NSS 4.1 run (Gaia Collaboration 2024, App. A).
+q_nss41_eccentricity |  | Eccentricity uncertainty below 0.2, a cut of the NSS 4.1 run (Gaia Collaboration 2024, App. A).
+q_nss41_significance |  | Significance above 5, a cut of the NSS 4.1 run (Gaia Collaboration 2024, App. A).
+q_nss41_parallax |  | parallax_nss/parallax_error > max(15, 548.03 - 208.02 log10(P/d)), on the parallax as published, Eq. A.1 of Gaia Collaboration (2024); the source does not state the base of the logarithm, and base 10 is assumed.
+q_nss41_orbit_cuts |  | Passes the four orbit cuts of the NSS 4.1 run (Gaia Collaboration 2024, App. A).
+m1 | solMass | Primary mass M1 (m1) of the accepted row of Gaia DR4 nss_masses: the one row of the source whose m1_ref starts with IsocLum and whose combination_method is ORBITAL_M1, ORBITAL_LIA_M1, ORBITAL_SB1_M1 or ASTROSPECTROSB1_M1; null where m1_status is not ok. Assumes that the companion adds no light.
+m1_lower | solMass | Lower bound of the interval of M1 (m1_lower of nss_masses), taken as its 16th percentile.
+m1_upper | solMass | Upper bound of the interval of M1 (m1_upper of nss_masses), taken as its 84th percentile.
+m1_status |  | What the search for the accepted row of nss_masses (see M1) found: ok, no_row (not in nss_masses), no_accepted_row, several_accepted_rows, or bad_interval (not m1_lower < m1 < m1_upper).
+m1_combination_method |  | combination_method of the accepted row of nss_masses (see M1).
+m1_ref |  | m1_ref of the accepted row of nss_masses (see M1).
+m1_flag |  | flag of the accepted row of nss_masses (see M1; letters M, G, S, P, A).
+m1_flag_m |  | m1_flag has the letter M: the primary mass is from a giant, from a lower case of the inner orbit, with a parallax error above 20 per cent, or has a FLAME flag. Derived from the letter M in m1_flag, Gaia's own flag of nss_masses.
+m1_flag_g |  | m1_flag has the letter G: an input solution has GoF > 5.
+m1_flag_s |  | m1_flag has the letter S: an input solution has a poor signal-to-noise ratio.
+m1_flag_p |  | m1_flag has the letter P: a photometry warning.
+m1_flag_a |  | m1_flag has the letter A: an OrbitalAlternative solution was used.
+evolstage_flame |  | Evolutionary stage of FLAME (Gaia DR4 table ap_xp), copied with no cut: up to 360 main sequence, 360-420 turn-off, 420-490 subgiant, above 490 red-giant branch.
+evolstage_flame_lower |  | Lower value of evolstage_flame (ap_xp).
+evolstage_flame_upper |  | Upper value of evolstage_flame (ap_xp).
+flags_flame |  | Flags of FLAME (ap_xp), a text of digits; empty where the source has no FLAME row.
+ce_observed_color | mag | Dereddened BP - RP color: bp_rp - ebpminrp_gspphot, negative reddening set to zero.
+ce_2gyr | mag | Color excess before the zero point (the paper, Eq. 5) at the isochrone node nearest 2 Gyr (1.99531 Gyr); positive for a system redder than the single star.
+ce_2gyr_error | mag | Uncertainty of ce_2gyr (standard deviation of the valid draws); also that of ce_corr_2gyr.
+ce_valid_fraction_2gyr |  | Fraction of the draws with a result at the 2 Gyr node.
+ce_flag_2gyr |  | Flag at the 2 Gyr node (bits: 1 an input is missing; 2 [M/H] replaced by 0.0 +- 0.25; 4 [M/H] clipped to the isochrone grid; 8 too few valid draws, no result; 16 photometry flagged, not used).
+ce_min | mag | Smallest color excess before the zero point over the 23 ages.
+ce_min_error | mag | Uncertainty of ce_min, that at the age of the minimum.
+ce_age_min | Gyr | Age at which ce_min is reached.
+ce_mass_single_min | solMass | Mass of the single main-sequence star at the age of ce_min.
+ce_expected_color_min | mag | BP - RP color of that single star.
+ce_valid_fraction_min |  | Fraction of the draws with a result at the age of ce_min.
+ce_n_ages_valid |  | Number of ages with a result (0 to 23).
+ce_age_valid_lo | Gyr | Youngest age with a result.
+ce_age_valid_hi | Gyr | Oldest age with a result.
+ce_flag |  | OR of the flags over the 23 ages (bits as in ce_flag_2gyr).
+ce_mh_gspphot_error | dex | Uncertainty of mh_gspphot used in the draws, (upper - lower)/2.
+ce_ag_gspphot_error | mag | Uncertainty of ag_gspphot used in the draws, (upper - lower)/2.
+ce_ebpminrp_gspphot_error | mag | Uncertainty of ebpminrp_gspphot used in the draws, (upper - lower)/2.
+ce_g_error | mag | Uncertainty of G used in the draws, 2.5/ln(10) / phot_g_mean_flux_over_error of Gaia DR4.
+ce_bp_rp_error | mag | Uncertainty of BP - RP used in the draws, the hypot of the BP and RP uncertainties.
+distance_gspphot | pc | Distance from GSP-Phot Aeneas best library using BP/RP spectra
+ce_mg | mag | G + 5 log10(parallax_corrected/mas) - 10 - max(ag_gspphot, 0), with 0 for the extinction term where ag_gspphot is missing: the absolute magnitude at which the zero point is read.
+ce_parallax_bias_applied |  | True where the color excess used parallax_corrected with a bias; false where the source has no bias and the uncorrected parallax_nss was used.
+ce_zp_2gyr | mag | Zero point of the color excess from single field stars at the 2 Gyr node, at ce_mg.
+ce_zp_sigma_2gyr | mag | Blue-side width (sigma) of the field distribution at the 2 Gyr node, at ce_mg.
+ce_corr_2gyr | mag | Color excess at the 2 Gyr node corrected by the zero point, ce_2gyr - ce_zp_2gyr; its uncertainty is ce_2gyr_error.
+ce_corr_min | mag | Smallest corrected color excess over the ages (ce_corr_by_age).
+ce_corr_min_error | mag | Uncertainty of ce_corr_min, ce_error_by_age at its age.
+ce_corr_age_min | Gyr | Age at which ce_corr_min is reached.
+amrf |  | Observed astrometric mass-ratio function, Gamma (M1/Msun)^(-1/3), with M1 of the recipe (the paper, Eq. 1).
+sigma_amrf |  | First-order uncertainty of AMRF from sigma_Gamma and the uncertainty of M1, taken as (M1_upper - M1_lower)/2.
+q_min |  | Minimal mass ratio that AMRF allows, that of a dark companion (the paper, Eq. 2 with S = 0); a lower limit of q, not an estimate.
+sigma_q_min |  | First-order uncertainty of q_min, from sigma_AMRF.
+p_ms |  | Probability that the orbit lies below the main-sequence limit of Shahaf et al. (2023) (the paper, Eq. 4): first order in Gamma, averaged over 64 fixed values of M1 of the recipe.
+p_tr |  | Probability that the orbit lies below the triple limit of Shahaf et al. (2023) (the paper, Eq. 4): first order in Gamma, averaged over 64 fixed values of M1 of the recipe.
+fraction_outside |  | Fraction of the 64 values of M1 outside 0.2-2.0 Msun, which are left out of P_MS and P_TR.
+status |  | Status of recipe nss for the main solution: bad_orbit_values (Gamma or sigma_Gamma not positive), no_m1 (see m1_status), m1_outside_limits, m1_flag_m (P_MS and P_TR are given; a selection on ok leaves it out), or ok.
+ref_epoch | yr | Reference epoch
+astrometric_excess_noise | mas | Rescaled Excess noise of the source
+ipd_frac_odd_win |  | Percent of transits with truncated windows or multiple gate
+g_photometry_origin |  | Flag indicating which module provided the G photometry
+colour_origin |  | Flag indicating which module provided the XP photometry
+phot_g_mean_flux_over_error |  | G-band mean flux divided by its error
+phot_g_n_obs |  | Number of observations contributing to G photometry
+phot_bp_mean_mag | mag | Integrated BP mean magnitude
+phot_bp_mean_flux_over_error |  | Integrated BP mean flux divided by its error
+phot_bp_n_obs |  | Number of observations contributing to BP photometry
+phot_rp_mean_mag | mag | Integrated RP mean magnitude
+phot_rp_mean_flux_over_error |  | Integrated RP mean flux divided by its error
+phot_rp_n_obs |  | Number of observations contributing to RP photometry
+unreliable_g_photometry |  | Unreliable G-band mean flux
+blended |  | Source update flag indicating use of blended transits
+phot_variable_flag |  | Photometric variability flag
+radial_velocity | km.s**-1 | Radial velocity
+radial_velocity_error | km.s**-1 | Radial velocity error
+radial_velocity_origin |  | Flag indicating which module provided the radial velocity
+rv_nb_transits |  | Number of transits used to compute the radial velocity
+teff_gspphot | K | Effective temperature from GSP-Phot Aeneas best library using BP/RP spectra
+logg_gspphot | log(cm.s**-2) | Surface gravity from GSP-Phot Aeneas best library using BP/RP spectra
+pmra | mas.yr**-1 | Proper motion in right ascension direction
+pmra_error | mas.yr**-1 | Standard error of proper motion in right ascension direction
+pmdec | mas.yr**-1 | Proper motion in declination direction
+pmdec_error | mas.yr**-1 | Standard error of proper motion in declination direction
+period_error | d | Standard error of Orbital Period
+t_periastron | d | Periastron epoch
+t_periastron_error | d | Standard error of Periastron epoch
+semi_major_axis | mas | Angular semi-major axis of the photocentre or of the variable component
+semi_major_axis_error | mas | Standard error of Angular semi-major axis of the photocentre or of the variable component
+inclination | deg | Orbital inclination
+inclination_error | deg | Standard error of Orbital inclination
+arg_periastron | deg | Argument of periastron
+arg_periastron_error | deg | Standard error of Argument of periastron
+pos_ascending_node | deg | Position angle of the ascending node
+pos_ascending_node_error | deg | Standard error of the ascending node
+a_thiele_innes | mas | Thiele-Innes element A; empty except for the solution type OrbitalAlternative
+a_thiele_innes_error | mas | Standard error of Thiele-Innes element A; empty except for the solution type OrbitalAlternative
+b_thiele_innes | mas | Thiele-Innes element B; empty except for the solution type OrbitalAlternative
+b_thiele_innes_error | mas | Standard error of Thiele-Innes element B; empty except for the solution type OrbitalAlternative
+f_thiele_innes | mas | Thiele-Innes element F; empty except for the solution type OrbitalAlternative
+f_thiele_innes_error | mas | Standard error of Thiele-Innes element F; empty except for the solution type OrbitalAlternative
+g_thiele_innes | mas | Thiele-Innes element G; empty except for the solution type OrbitalAlternative
+g_thiele_innes_error | mas | Standard error of Thiele-Innes element G; empty except for the solution type OrbitalAlternative
+semi_amplitude_primary | km.s**-1 | Semi-amplitude of the radial velocity curve for first component; empty except for the solution type AstroSpectroSB1
+semi_amplitude_primary_error | km.s**-1 | Standard error of semi-amplitude of the primary; empty except for the solution type AstroSpectroSB1
+center_of_mass_velocity | km.s**-1 | The velocity of the centre of mass; empty except for the solution type AstroSpectroSB1
+center_of_mass_velocity_error | km.s**-1 | Standard error of the velocity of the centre of mass; empty except for the solution type AstroSpectroSB1
+astrometric_jitter | mas | Astrometric jitter term
+astrometric_jitter_error | mas | Astrometric jitter standard error; empty except for the solution type OrbitalAlternative
+g_absmag | mag | Absolute G magnitude from the bias-corrected parallax of the orbital solution, phot_g_mean_mag + 5 log10(parallax_corrected/mas) - 10; empty where parallax_corrected is empty or not positive or G is empty. No extinction correction (the dereddened absolute magnitude is ce_mg). Computed when the database is built; not in the release file.
