@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107656.svg)](https://doi.org/10.5281/zenodo.25107656)
 
-**v1.0.1 (2026-12-11):** one row corrected. Gaia-BHOI-059 moves from UNDECIDED to SURVIVES (BH by mass). Its
+**v1.0.1 (2026-12-11, DOI 10.5281/zenodo.25108959; concept DOI above resolves to the latest):** one row corrected. Gaia-BHOI-059 moves from UNDECIDED to SURVIVES (BH by mass). Its
 finder, Varun Mathur, pointed to his HERMES line-by-line RV amplitude (Zenodo 10.5281/zenodo.25082950), which
 supplies the light test that DR4 alone could not (amendment A7). R3 goes from 35 to 36 survivors.
 
