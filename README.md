@@ -1,6 +1,10 @@
 # Gaia DR4 dark-companion claims on Skydex: a scorecard (2026)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107657.svg)](https://doi.org/10.5281/zenodo.25107657)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107656.svg)](https://doi.org/10.5281/zenodo.25107656)
+
+**v1.0.1 (2026-12-11):** one row corrected. Gaia-BHOI-059 moves from UNDECIDED to SURVIVES (BH by mass). Its
+finder, Varun Mathur, pointed to his HERMES line-by-line RV amplitude (Zenodo 10.5281/zenodo.25082950), which
+supplies the light test that DR4 alone could not (amendment A7). R3 goes from 35 to 36 survivors.
 
 
 A scorecard for every white dwarf, neutron star and black hole companion claim that people posted on
@@ -11,8 +15,8 @@ test battery, and every finder is credited with a link to the finding.
 
 - **84 claims in** (83 Gaia sources). 80 are binary dark-companion claims; the other 4 are microlensing events and
   out of scope. 79 have a DR4 orbit to test.
-- **Amended battery (R3): 35 claims survive** (34 sources), **18 with the claimed type secure by mass**. Bootstrap
-  noise at the 0.90 bar gives a range of 34–36 (17–19).
+- **Amended battery (R3): 36 claims survive** (35 sources), **19 with the claimed type secure by mass**. Bootstrap
+  noise at the 0.90 bar gives a range of 35–37 (18–20).
 - **Pre-registered battery (R1): 44 survive** (43 sources, 22 with the type secure). R1 failed its own control,
   agreement with Tharindu Jayasinghe's published Skydex audits: 11 of 14, against a bar of 13. Its list is not a
   validated result.
@@ -26,6 +30,8 @@ The full table, with the finder, link, verdict and reason for every claim, is in
 
 - **The finders on Skydex**, named in every row of the scorecard. A claim that does not survive here was still a
   reasonable thing to post in the first week.
+- **Varun Mathur ([@twobitapps](https://github.com/twobitapps))** for the HERMES line-by-line RV analysis of
+  Gaia-BHOI-059 (Zenodo 10.5281/zenodo.25082950), which corrected that row in v1.0.1.
 - **Tharindu Jayasinghe ([@tjayasinghe](https://github.com/tjayasinghe))** for the first detailed per-object audits.
   They are the reference standard here.
 - **Shahaf et al. (arXiv:2612.15890)** for the GAMS triage of the DR4 astrometric orbits, which the battery builds on.

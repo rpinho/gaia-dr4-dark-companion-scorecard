@@ -182,6 +182,13 @@ def run_source(args):
                     cov = np.linalg.inv((X * w[:, None]).T @ (X * w[:, None])) * max(1, chi2r)
                     K = abs(bb[1]); Ke = np.sqrt(cov[1, 1])
                     rho = K / Kd; rho_e = rho * np.sqrt((Ke / max(K, 1e-6)) ** 2 + relKd ** 2); how = f"RVS epochs n={len(v)}, chi2r={chi2r:.1f}, K sign {'+' if bb[1] > 0 else '-'}"
+        if A5 and not np.isfinite(rho) and os.path.exists(f"{D}/external_rv.csv"):
+            # A7: a published line-by-line RV amplitude at the DR4 orbital shape, from public spectra, stands in for DR4 RVs
+            ext = pd.read_csv(f"{D}/external_rv.csv", dtype={"source_id": str})
+            ext = ext[ext.source_id == sid]
+            if len(ext):
+                K, Ke = float(ext.K.iloc[0]), float(ext.K_err.iloc[0])
+                rho = K / Kd; rho_e = rho * np.sqrt((Ke / K) ** 2 + relKd ** 2); how = "external (A7): " + str(ext.source.iloc[0])
         res.update(K_dark=Kd)
     res.update(rho=rho, rho_err=rho_e, t3b_how=how)
     if np.isfinite(rho):

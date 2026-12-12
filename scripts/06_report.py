@@ -14,7 +14,9 @@ cl = pd.read_csv(f"{W}/claims/claims_frozen.csv", dtype={"source_id": str})
 NAMES = {"192035070208792832": "HD 39660", "908925688127793792": "HD 67065", "5964984862850305920": "HR 6266",
          "180549365585406848": "HD 241325", "6706374111666408960": "HD 165353", "3040827881977465344": "2MASS J0744-0939"}
 EXTRA_CREDIT = {"4557629495620225792": "Gaia BH27 is El-Badry (2026, arXiv:2612.05617); this row is an independent check of it.",
-                "2232326539342829056": "Gaia-BHOI-059 is a Gaia DPAC candidate; this row is an independent check of it."}
+                "2232326539342829056": "Gaia-BHOI-059 is a Gaia DPAC candidate; this row is an independent check of it. Its RV light "
+                                       "test uses Varun Mathur's line-by-line HERMES amplitude (K = 28.5 ± 2.1 km/s, Zenodo "
+                                       "10.5281/zenodo.25082950; A7): ratio 0.93 ± 0.07, consistent with dark."}
 
 def finder_md(c):
     d = c.discoverer if isinstance(c.discoverer, str) else c.finder
@@ -70,6 +72,12 @@ A = L.append
 A("# Community Gaia DR4 dark-companion claims: a scorecard\n")
 A("Status: candidate audit, not refereed by a journal. Built 2026-12-11 from public Gaia DR4 data (released 2026-12-03) "
   "and the public Skydex ledger.\n")
+A("## Version\n")
+A("v1.0.1 (2026-12-11) corrects one row. Gaia-BHOI-059 (claim 18) moves from UNDECIDED to **SURVIVES** (BH secure), "
+  "after its finder, Varun Mathur, pointed to his published HERMES line-by-line RV amplitude (Zenodo "
+  "10.5281/zenodo.25082950). In v1.0 the light test had no RV input for this star, because DR4 has none. Amendment A7 "
+  "lets a published RV amplitude from public spectra stand in. The R3 totals move from 35 to 36 claims surviving, and "
+  "from 18 to 19 with the type secure. R1 is unchanged.\n")
 A("## Headline\n")
 A(f"- **{R1['claims']} claims in** ({R1['sources']} distinct Gaia sources). {nscope} are binary dark-companion claims inside "
   f"the battery's scope; the other {R1['claims'] - nscope} are microlensing events. {R1['tested']} of the {nscope} have a DR4 orbit to test.")
@@ -97,6 +105,8 @@ A("- **Tharindu Jayasinghe ([@tjayasinghe](https://github.com/tjayasinghe))** po
 A("- **Shahaf, Hallakoun, Binnenfeld, Müller-Horn, Rix, Mazeh, Yamaguchi & El-Badry (arXiv:2612.15890)** built the GAMS "
   "triage of the DR4 astrometric orbits, with its classes and colour-excess test ([tap.gams-triage.org](https://tap.gams-triage.org)). "
   "Tests T1, T3a and T5 use it directly.")
+A("- **Varun Mathur ([@twobitapps](https://github.com/twobitapps))** for the HERMES line-by-line RV analysis of "
+  "Gaia-BHOI-059 (Zenodo 10.5281/zenodo.25082950), which supplies that row's light test (A7).")
 A("- **Gaia BH27** is El-Badry (2026, arXiv:2612.05617). **Gaia-BHOI-059** is a Gaia DPAC candidate. The Skydex rows "
   "for them (claims 17 and 18) are independent checks of those objects.")
 A("- **Gaia DPAC** for DR4, its epoch astrometry and RVS epochs, and the ESA archive. El-Badry et al. (2024) for the "
@@ -176,7 +186,7 @@ for c in cl.sort_values("claim_no").itertuples():
     a_ = r1[r1.claim_no == c.claim_no].iloc[0]; b_ = r3[r3.claim_no == c.claim_no].iloc[0]
     claimed = f"{c.claimed_type} {c.claimed_m2_text if isinstance(c.claimed_m2_text, str) else ''}".strip()
     m = "" if pd.isna(b_.m2_p50) else f"{fnum(b_.m2_p05)} / {fnum(b_.m2_p50)} / {fnum(b_.m2_p95)}"
-    why = str(b_.reason).replace("|", "/") + (" " + EXTRA_CREDIT[c.source_id] if c.source_id in EXTRA_CREDIT else "")
+    why = str(b_.reason).replace("|", "/") + (". " + EXTRA_CREDIT[c.source_id] if c.source_id in EXTRA_CREDIT else "")
     A(f"| {c.claim_no} | [{c.finding_id}]({c.skydex_url}) | {finder_md(c)} | [#{c.pr}]({c.pr_url}) | {c.source_id} | "
       f"{claimed} | {fnum(b_.P, '{:.0f}')} | {a_.verdict} | **{b_.verdict}** | {why} | {m} | "
       f"{b_.type_check if isinstance(b_.type_check, str) else ''} |")

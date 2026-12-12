@@ -12,6 +12,10 @@ ps = pd.read_csv(f"{OUT}/per_source_A5.csv", dtype={"source_id": str}).set_index
 C4DIS = {"3040827881977465344": "- tjayasinghe's audit of this object called its darkness undecided. This battery "
            "calls it dark (GAMS class III; RV amplitude ratio 1.24 +/- 0.13, under the 3-sigma luminous bar) and does "
            "not settle that disagreement. That audit is the more detailed one."}
+EXTRA = {"2232326539342829056": "- v1.0.1: this row's RV light test uses Varun Mathur's line-by-line HERMES amplitude "
+           "(K = 28.5 +/- 2.1 km/s from five He I lines in the 12 public HERMES spectra; Zenodo 10.5281/zenodo.25082950). "
+           "DR4 has no RV for this star, so v1.0 had this row UNDECIDED. With that amplitude the ratio to the dark-companion "
+           "prediction is 0.93 +/- 0.07, and the verdict is SURVIVES, BH by mass. Thanks to Varun for pointing it out."}
 NAMES = {"192035070208792832": "HD 39660", "908925688127793792": "HD 67065"}
 
 def f(x, fmt="{:.2f}"):
@@ -29,7 +33,7 @@ for (fid, sid), g in r2.groupby(["finding_id", "source_id"], sort=False):
     slug = f"dr4-dark-companion-scorecard-{sid}" if multi else "dr4-dark-companion-scorecard"
     v2 = b.verdict.lower()
     summary = (f"{tag}: {v2} in a scorecard of all Skydex DR4 dark-companion claims (GAMS triage, epoch-astrometry "
-               f"refit, RV light test, mass limits). {str(b.reason)[0].upper() + str(b.reason)[1:].rstrip('.')}.")
+               f"refit, RV light test, mass limits). {(lambda t: t[0].upper() + t[1:])(str(b.reason).split('; ')[0].split(' (RV light')[0].rstrip('.'))}.")
     if len(summary) > 280:
         summary = summary[:276].rsplit(" ", 1)[0] + "..."
     orbit = (f"P = {f(b.P, '{:.1f}')} d, e = {f(b.e)}, source {b.orbit_src}. Correlated-noise refit of the DR4 epoch "
@@ -37,9 +41,10 @@ for (fid, sid), g in r2.groupby(["finding_id", "source_id"], sort=False):
              f"{p.get('unique_ok')}; visit bootstrap stable in {f(p.get('boot_stable'))} of resamples (bar 0.90)")
     if b.orbit_src == "SB1-only":
         orbit = f"SB1 orbit only (P = {f(b.P, '{:.1f}')} d): no astrometric orbit in DR4, so no refit"
+    ext_src = " (K from Mathur 2026 HERMES, Zenodo 10.5281/zenodo.25082950)" if "external" in str(p.get("t3b_how")) else ""
     light = (f"GAMS colour excess: {b.t3a if isinstance(b.t3a, str) else 'n/a'}"
              f"{'' if pd.isna(b.ce) else f' (CE = {float(b.ce):.3f})'}; RV amplitude / dark prediction: "
-             f"{'n/a' if pd.isna(b.rho) else f'{float(b.rho):.2f} +/- {float(b.rho_err):.2f}'}")
+             f"{'n/a' if pd.isna(b.rho) else f'{float(b.rho):.2f} +/- {float(b.rho_err):.2f}'}{ext_src}")
     mass = ("n/a" if pd.isna(b.m2_p50) else
             f"{f(b.m2_p05)} / {f(b.m2_p50)} / {f(b.m2_p95)} Msun (5th/50th/95th percentile), M1 = {f(b.M1)} Msun "
             f"({b.m1_src}). Claimed: {b.claimed_type} {b.claimed_m2 if isinstance(b.claimed_m2, str) else ''}".strip())
@@ -61,7 +66,7 @@ for (fid, sid), g in r2.groupby(["finding_id", "source_id"], sort=False):
     body = ["## Findings",
             f"- This is one row of a scorecard of all {r2.shape[0]} Skydex DR4 dark-companion claims, run with one "
             "battery frozen before the run (R1) and an amended version (R3) whose post-hoc changes are all disclosed. "
-            "Full table, code and amendments: " + RELEASE_URL + ".",
+            "Full table, code and amendments: " + RELEASE_URL + " (DOI 10.5281/zenodo.25107656, all versions).",
             f"- Verdict: **{b.verdict}**. {str(b.reason)[0].upper() + str(b.reason)[1:]}.",
             "- SURVIVES means the claim passed every test in the battery. It is not a confirmation. UNDECIDED means a "
             "dark companion is not excluded but not shown either.",
@@ -70,6 +75,8 @@ for (fid, sid), g in r2.groupby(["finding_id", "source_id"], sort=False):
             "with changes motivated by those same audits."]
     if sid in C4DIS:
         body.append(C4DIS[sid])
+    if sid in EXTRA:
+        body.append(EXTRA[sid])
     os.makedirs(f"{DR}/{fid}", exist_ok=True)
     with open(f"{DR}/{fid}/{slug}.md", "w") as fh:
         fh.write("---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=10000) + "---\n\n" + "\n".join(body) + "\n")

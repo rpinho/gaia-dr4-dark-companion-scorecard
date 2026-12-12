@@ -201,3 +201,18 @@ R1 is the frozen battery with only the bug fix, run on all targets.
 - **C4 table fix after round 2.** The table now quotes the frozen text verbatim, with tjayasinghe's follow-up wording in a
   separate column. HR 6266 counts as a category disagreement, because the audit confirms the orbit. That gives 7/14
   for R3.
+
+## A7 (post-release correction): v1.0.1, 2026-12-11, after release
+
+- **Trigger.** The claim's author, Varun Mathur, pointed out that Gaia-BHOI-059 (2232326539342829056, claim 18) has a
+  published RV amplitude from public spectra: Mathur 2026, Zenodo 10.5281/zenodo.25082950. Five He I lines in the 12
+  public HERMES spectra, measured at the DR4 orbital shape, give K = 28.5 ± 1.5 km/s (± 2.1 by jackknife).
+- **Why v1.0 missed it.** In v1.0 this row was UNDECIDED only because DR4 has no SB1 orbit or RVS epochs for the star,
+  so T3b had no input.
+- **Change (amended battery R3 only).**
+  - When DR4 gives no RV amplitude, T3b may use a published line-by-line RV amplitude, measured from public spectra at
+    the DR4 orbital shape.
+  - Its source is recorded in `data/external_rv.csv` and in the row's `t3b_how`.
+  - The more conservative jackknife error is used.
+  - Every T3b threshold is unchanged, and the frozen battery (R1) is unchanged.
+- **Scope.** This is the only target with such an entry. No other source is re-run.
