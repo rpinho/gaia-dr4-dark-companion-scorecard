@@ -23,8 +23,24 @@ are good targets for the Guest Observer call (next deadline 31 Dec 2026).
   companion of the same mass would give 0.4–34 ppm. The exception is Gaia-BHOI-059, at about
   200 ppm, but a luminous 8.8 Msun star is already excluded there by the RV light test.
 - **Self-lensing would be large if it happened.** At conjunction the pulse would be 300 to 300,000 ppm, lasting 2 to
-  190 hours: the Einstein radius at a few AU is a sizeable fraction of the stellar radius. As a check, the same
-  formula gives about 1,150 ppm and 6.6 h for KOI-3278, against the observed pulse of about 0.1% and about 5 h.
+  190 hours: the Einstein radius at a few AU is a sizeable fraction of the stellar radius.
+  - **Check against known systems.** KOI-3278 (Kruse & Agol 2014): the formula gives about 1,150 ppm and 6.6 h,
+    against an observed pulse of about 0.1% and about 5 h.
+  - The two Gaia DR4 + TESS self-lensing white-dwarf binaries in Kawahara, Tokuno, Masuda & Tanikawa
+    ([arXiv:2612.16695](https://arxiv.org/abs/2612.16695)):
+
+    | System | Formula (lensing minus WD occultation, b = 0) | Observed peak |
+    |---|---|---|
+    | SLB5 (TIC 272090787) | 977 ppm | 1030 ± 74 ppm |
+    | SLB6 (TIC 382044802) | 277 ppm | 302 ± 18 ppm |
+
+    The inputs are their Table 1 values. Both agree within 5–8%, and the gap is about what limb darkening adds.
+  - Their systems have periods of 22 and 80 d. They are at most 0.6° from edge-on, which is what makes the pulses
+    visible.
+  - Neither system is among the 84 Skydex claims or our survivors (source IDs 5213080743808714112 and
+    4763604543604790272).
+  - The occultation term, (R_WD/R1)², is at most a few hundred ppm for a white dwarf and negligible for NS and BH
+    companions. The table above ignores it.
 - **But none of the 10 visible targets is edge-on.** Self-lensing needs the inclination within about 0.1–0.5° of 90°.
   For all 10, the DR4 inclination is 19 to 139 formal sigma from 90°, so the probability of a pulse is below 1e-10
   even with three times the formal inclination errors.
@@ -62,5 +78,12 @@ The code is `scripts/11_cheops.py`, `12_tess.py` and `13_cheops_table.py`.
   - Astrometry-only orbits cannot tell A from B, so both are listed.
 - **Visibility.** Sun–target separation > 117° on the conjunction date, |β| < 65° and 6 ≤ G ≤ 13. The visibility
   shown ignores Earth occultation and the SAA; check feasibility with ESA's CHEOPS Scheduling Feasibility Checker.
+
+## Prior art
+
+Kawahara et al. ([arXiv:2612.16695](https://arxiv.org/abs/2612.16695), posted 12-10) found the brightest known
+self-lensing binaries by combining Gaia DR4 orbits with TESS light curves. The method here is the same idea applied to
+the scorecard survivors. In that search, the near edge-on orbits are what make the pulses visible, and our survivors
+don't have them. KOI-3278 is from Kruse & Agol (2014, Science 344, 275).
 
 The note is not peer-reviewed. Claude agents wrote the code and ran the analysis under Ricardo Pinho's direction.
