@@ -20,7 +20,7 @@ are good targets for the Guest Observer call (next deadline 31 Dec 2026).
   long and 0.7 to 7 AU wide, so the stars are nowhere near filling their Roche lobes. ESA's ellipsoidal tests are
   meant for compact-companion candidates with periods of hours to days, not for these astrometric orbits.
 - **Reflection modulation.** A compact companion reflects nothing measurable. Even a hypothetical main-sequence
-  companion of the same mass would give 0.4–17 ppm. The exception is Gaia-BHOI-059, at about
+  companion of the same mass would give 0.4–34 ppm. The exception is Gaia-BHOI-059, at about
   200 ppm, but a luminous 8.8 Msun star is already excluded there by the RV light test.
 - **Self-lensing would be large if it happened.** At conjunction the pulse would be 300 to 300,000 ppm, lasting 2 to
   190 hours: the Einstein radius at a few AU is a sizeable fraction of the stellar radius. As a check, the same
@@ -30,7 +30,7 @@ are good targets for the Guest Observer call (next deadline 31 Dec 2026).
   even with three times the formal inclination errors.
 - **The faint targets are no better.** The orbits that could be edge-on (probability 0.1–1.7% with tripled errors, at
   most 0.8% with formal ones) are all at G = 15.2–18.5. Their 2027 conjunction times are uncertain by ±25–150 days,
-  against pulses only 3–22 hours long.
+  against pulses only 3–14 hours long.
 - **TESS.** Nine of the 10 visible targets have TESS light curves (SPOC, TESS-SPOC or QLP); 6687541573416724608 has none.
   - Six of the nine had a sector covering a predicted past conjunction. Every excess there is as large as those in
     random windows of the same width (false-alarm probability 0.28–1.00), so **no existing TESS signal**.
