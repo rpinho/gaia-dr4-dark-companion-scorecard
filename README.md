@@ -71,6 +71,12 @@ Each point is in REPORT.md, with numbers.
 - The Hipparcos–Gaia check was rebuilt because CDS was down on 12-11.
 - This was checked by three rounds of blind AI referee review. It is not peer-reviewed.
 
+## CHEOPS follow-up (2026-12-12)
+
+Which survivors are good CHEOPS targets for the Guest Observer call (ellipsoidal, reflection, self-lensing)? None, as it
+turns out. The 10 visible targets are far from edge-on and their ellipsoidal signals are ≤ 1.5 ppm. TESS shows no signal at
+past conjunctions. Details, a ranked table and 2027 conjunction dates are in [`cheops/`](cheops/README.md).
+
 ## Contents
 
 - `REPORT.md`: the scorecard, controls, injection test and limitations.
