@@ -81,7 +81,7 @@ The code is `scripts/11_cheops.py`, `12_tess.py` and `13_cheops_table.py`.
 
 ## Prior art
 
-Kawahara et al. ([arXiv:2612.16695](https://arxiv.org/abs/2612.16695), posted 12-10) found the brightest known
+Kawahara et al. ([arXiv:2612.16695](https://arxiv.org/abs/2612.16695), submitted 2026-12-10) found the brightest known
 self-lensing binaries by combining Gaia DR4 orbits with TESS light curves. The method here is the same idea applied to
 the scorecard survivors. In that search, the near edge-on orbits are what make the pulses visible, and our survivors
 don't have them. KOI-3278 is from Kruse & Agol (2014, Science 344, 275).
